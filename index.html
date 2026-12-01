@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Swaggy Hunt - Catch. Train. Fight.</title>
+<meta name="description" content="Swaggy Hunt is a Discord bot where you catch Swagmons, build a team of three, evolve them and fight your friends.">
+<style>
+:root{--bg:#0e0b1a;--card:#1a1530;--line:#2e2652;--acc:#ffb703;--acc2:#8f5cff;--tx:#f2eefc;--mut:#a79fc7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 70% -10%,#2a1c5c 0,transparent 60%),var(--bg);color:var(--tx);font:16px/1.6 system-ui,Segoe UI,Roboto,sans-serif}
+a{color:inherit;text-decoration:none}
+nav{display:flex;justify-content:space-between;align-items:center;max-width:1050px;margin:auto;padding:18px 20px}
+nav b{font-size:20px;letter-spacing:.5px}nav b span{color:var(--acc)}
+nav div a{margin-left:18px;color:var(--mut)}nav div a:hover{color:var(--tx)}
+.wrap{max-width:1050px;margin:auto;padding:0 20px}
+.hero{text-align:center;padding:70px 0 50px}
+.hero h1{font-size:clamp(38px,8vw,72px);line-height:1.05;margin:0 0 16px}
+.hero h1 span{color:var(--acc)}
+.hero p{max-width:560px;margin:0 auto 28px;color:var(--mut);font-size:18px}
+.btn{display:inline-block;padding:14px 26px;border-radius:12px;font-weight:700;margin:6px;transition:.15s}
+.btn.p{background:var(--acc);color:#1a1200}.btn.s{border:2px solid var(--acc2);color:var(--tx)}
+.btn:hover{transform:translateY(-2px)}
+code{background:#241d44;border:1px solid var(--line);padding:2px 8px;border-radius:6px;color:var(--acc);font-family:ui-monospace,Consolas,monospace}
+section{padding:46px 0}
+h2{font-size:32px;margin:0 0 8px}h2+p{color:var(--mut);margin:0 0 26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h3{margin:0 0 6px;font-size:18px}.card p{margin:0;color:var(--mut);font-size:15px}
+.ico{font-size:28px;margin-bottom:8px}
+.dex{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.mon{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.mon .art{aspect-ratio:1;border-radius:10px;background:repeating-conic-gradient(#201a3c 0 25%,#1a1530 0 50%) 0 0/16px 16px;display:grid;place-items:center;color:var(--mut);font-size:12px;overflow:hidden}
+.mon .art img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+.mon b{display:block;margin-top:8px}.mon small{color:var(--mut)}
+table{width:100%;border-collapse:collapse}td{padding:10px 12px;border-bottom:1px solid var(--line)}td:first-child{white-space:nowrap}
+td:last-child{color:var(--mut)}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:600}.faq p{color:var(--mut);margin:8px 0 0}
+footer{text-align:center;color:var(--mut);padding:40px 20px;border-top:1px solid var(--line);margin-top:30px;font-size:14px}
+.ad{display:none;max-width:728px;min-height:90px;margin:26px auto;text-align:center}.ad.on{display:block}.ad small{color:var(--mut);font-size:11px}
+</style></head><body>
+<nav><b>Swaggy <span>Hunt</span></b><div><a href="#features">Features</a><a href="#swagmons">Swagmons</a><a href="#commands">Commands</a><a href="#faq">FAQ</a></div></nav>
+<header class="wrap hero">
+<h1>Catch. Train.<br><span>Fight.</span></h1>
+<p>Swaggy Hunt is a Discord bot where you collect Swagmons, build a team of three, evolve them and take on your friends.</p>
+<a class="btn p" href="https://discord.com/oauth2/authorize?client_id=1576667637549637664&scope=bot%20applications.commands&permissions=355328">Add to Discord</a>
+<a class="btn s" href="#commands">See commands</a>
+<p style="margin-top:20px;font-size:15px">Just type <code>swag catch</code> to start.</p>
+</header>
+<main class="wrap">
+<div class="ad" id="ad-top" data-slot="top"><small>Advertisement</small></div>
+<section id="features"><h2>What you can do</h2><p>Everything runs from chat. No setup for players.</p>
+<div class="grid">
+<div class="card"><div class="ico">🐾</div><h3>Catch Swagmons</h3><p>Ten different creatures, each with its own look and role: attacker, defender, fast or support.</p></div>
+<div class="card"><div class="ico">⚔️</div><h3>Auto battles</h3><p>Set a team of three and watch a live 3v3 fight play out in a single message.</p></div>
+<div class="card"><div class="ico">✨</div><h3>Evolve</h3><p>Win fights, gain levels and reach level 20 to evolve your Swagmon into a stronger form.</p></div>
+<div class="card"><div class="ico">💰</div><h3>$wag coins</h3><p>Earn $wag from fights and daily rewards. Spend it on catching more Swagmons.</p></div>
+<div class="card"><div class="ico">🤝</div><h3>Challenge friends</h3><p>Stake $wag in a duel. The other player accepts or declines, and the winner takes the pot.</p></div>
+<div class="card"><div class="ico">📊</div><h3>Stats and streaks</h3><p>Track your level, wins, losses, collection and best win streak.</p></div>
+</div></section>
+
+<section id="swagmons"><h2>Meet the Swagmons</h2><p>Ten creatures to find. Every one has an evolution.</p>
+<div class="dex" id="dex"></div></section>
+
+<div class="ad" id="ad-mid" data-slot="mid"><small>Advertisement</small></div>
+<section id="commands"><h2>Commands</h2><p>The prefix is <code>swag</code>.</p>
+<div class="card"><table>
+<tr><td><code>swag catch</code></td><td>Find a Swagmon (costs 40 $wag)</td></tr>
+<tr><td><code>swag zoo</code></td><td>See your collection</td></tr>
+<tr><td><code>swag view &lt;name&gt;</code></td><td>Look at one Swagmon up close</td></tr>
+<tr><td><code>swag team</code></td><td>Set your team of three</td></tr>
+<tr><td><code>swag fight</code></td><td>Battle automatically</td></tr>
+<tr><td><code>swag fight @player &lt;amount&gt;</code></td><td>Challenge a friend and stake $wag</td></tr>
+<tr><td><code>swag stats</code></td><td>Level, wins, streaks and more</td></tr>
+<tr><td><code>swag daily</code></td><td>Claim your daily $wag</td></tr>
+<tr><td><code>swag balance</code></td><td>Check your $wag</td></tr>
+<tr><td><code>swag help</code></td><td>Show the command list</td></tr>
+</table></div></section>
+
+<section id="faq" class="faq"><h2>FAQ</h2><p></p>
+<details><summary>How do I add the bot?</summary><p>Press "Add to Discord" and pick your server. You need the Manage Server permission there.</p></details>
+<details><summary>Is it free?</summary><p>Yes. Everything in the bot is free to play.</p></details>
+<details><summary>What does a fight cost?</summary><p>Losing a fight costs 30 $wag. Winning pays $wag and XP.</p></details>
+<details><summary>When do Swagmons evolve?</summary><p>At level 20. You get a message when it happens.</p></details>
+</section>
+<div class="ad" id="ad-bottom" data-slot="bottom"><small>Advertisement</small></div>
+</main>
+<footer>Swaggy Hunt is a fan-made Discord bot. Not affiliated with Discord.</footer>
+<script>
+// Ads are off until an ad network account is connected. Set ADS_ON=true and add the network's script/ins tag inside each .ad box.
+const ADS_ON=false;if(ADS_ON)document.querySelectorAll('.ad').forEach(a=>a.classList.add('on'));
+
+// Drop art files in /art/<name>.png (and <name>-evo.png). Missing files show a placeholder.
+const mons=[["Embertail","Attacker"],["Mossling","Support"],["Pebblet","Defender"],["Gustwing","Fast"],["Drizzlepaw","Support"],["Thornback","Defender"],["Frostfang","Attacker"],["Voltkit","Fast"],["Shadowmoth","Attacker"],["Tidecrest","Support"]];
+const d=document.getElementById("dex");
+mons.forEach(([n,r])=>{const k=n.toLowerCase();const e=document.createElement("div");e.className="mon";
+e.innerHTML=`<div class="art"><img src="art/${k}.png" alt="${n}" onerror="this.remove();this.parentNode&&0"><span class="ph">Coming soon</span></div><b>${n}</b><small>${r}</small>`;
+const img=e.querySelector("img");img.onload=()=>e.querySelector(".ph").remove();d.appendChild(e)});
+</script></body></html>
