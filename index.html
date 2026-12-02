@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--mut);padding:40px 20px;border-top:1px solid
 <p>Swaggy is a Discord bot where you collect Swagmons, build a team of three, evolve them and take on your friends.</p>
 <a class="btn p" href="https://discord.com/oauth2/authorize?client_id=1576667637549637664&scope=bot%20applications.commands&permissions=355328">Add to Discord</a>
 <a class="btn s" href="#commands">See commands</a>
-<p style="margin-top:20px;font-size:15px">Just type <code>swag catch</code> to start.</p>
+<p style="margin-top:20px;font-size:15px">Just type <code>swag search</code> to start.</p>
 </header>
 <main class="wrap">
 <div class="ad" id="ad-top" data-slot="top"><small>Advertisement</small></div>
@@ -52,7 +52,7 @@ footer{text-align:center;color:var(--mut);padding:40px 20px;border-top:1px solid
 <div class="card"><div class="ico">🐾</div><h3>Catch Swagmons</h3><p>Eleven different creatures, each with its own look and role.</p></div>
 <div class="card"><div class="ico">⚔️</div><h3>Auto battles</h3><p>Set a team of three and watch a live 3v3 fight play out in a single message.</p></div>
 <div class="card"><div class="ico">✨</div><h3>Evolve</h3><p>Win fights, gain levels and reach level 20 to evolve your Swagmon into a stronger form.</p></div>
-<div class="card"><div class="ico">💰</div><h3>$wag coins</h3><p>Earn $wag from fights, daily and hourly rewards, and by selling duplicates. Spend it on balls and throws.</p></div>
+<div class="card"><div class="ico">💰</div><h3>$wag coins</h3><p>Earn $wag from fights, daily and hourly rewards, and by selling duplicates. Spend it on balls and searches.</p></div>
 <div class="card"><div class="ico">🤝</div><h3>Challenge friends</h3><p>Stake $wag in a duel. The other player accepts or declines, and the winner takes the pot.</p></div>
 <div class="card"><div class="ico">📊</div><h3>Stats and streaks</h3><p>Track your level, wins, losses, collection and best win streak.</p></div>
 </div></section>
@@ -60,7 +60,7 @@ footer{text-align:center;color:var(--mut);padding:40px 20px;border-top:1px solid
 <section id="swagmons"><h2>Meet the Swagmons</h2><p>Eleven creatures to find. Every one has an evolution. Shadowmoth and Tidecrest are rarer than the rest.</p>
 <div class="dex" id="dex"></div></section>
 
-<section id="balls"><h2>Catch balls</h2><p>You need a ball to catch a Swagmon. Each throw costs 20 $wag and uses one ball, and you can only throw a ball you own. If you do not want a wild Swagmon, press Abandon to skip it for free.</p>
+<section id="balls"><h2>Catch balls</h2><p>You need a ball to catch a Swagmon. <code>swag search</code> costs 20 $wag and finds a wild Swagmon. Throwing a ball costs only the ball (no $wag), and you can only throw a ball you own. Abandoning is free. Under 20 $wag the search is blocked with no cooldown.</p>
 <div class="grid" id="balls-grid"></div>
 <div class="card" style="margin-top:16px"><h3>Where balls come from</h3><p>New players start with 6 Rookie Balls, 2 Pro Balls and 500 $wag. Rookie and Pro Balls are sold in the shop. The daily reward adds 2 Rookie Balls. Balls can drop when you win a fight. Catching never drops balls. Ultimate Balls are never sold: they drop rarely, and you get one more every 7th day of your daily streak.</p></div>
 </section>
@@ -81,9 +81,9 @@ footer{text-align:center;color:var(--mut);padding:40px 20px;border-top:1px solid
 <div class="ad" id="ad-mid" data-slot="mid"><small>Advertisement</small></div>
 <section id="commands"><h2>Commands</h2><p>The prefix is <code>swag</code>.</p>
 <div class="card"><table>
-<tr><td><code>swag catch</code></td><td>Find a wild Swagmon, then throw a ball (20 $wag + one ball) or Abandon it for free</td></tr>
+<tr><td><code>swag search</code></td><td>Costs 20 $wag. Finds a wild Swagmon, then throw a ball or Abandon it for free</td></tr>
 <tr><td><code>swag inv</code></td><td>See your balls and items</td></tr>
-<tr><td><code>swag shop</code></td><td>See what is for sale</td></tr>
+<tr><td><code>swag shop</code></td><td>See what is for sale. Searching (<code>swag search</code>) costs 20 $wag; throwing uses your balls.</td></tr>
 <tr><td><code>swag buy rookie</code> / <code>swag buy pro</code></td><td>Buy a Rookie Ball (20 $wag) or Pro Ball (50 $wag)</td></tr>
 <tr><td><code>swag zoo</code></td><td>See your collection</td></tr>
 <tr><td><code>swag view &lt;name&gt;</code></td><td>Look at one Swagmon up close</td></tr>
@@ -101,7 +101,7 @@ footer{text-align:center;color:var(--mut);padding:40px 20px;border-top:1px solid
 <details><summary>How do I add the bot?</summary><p>Press "Add to Discord" and pick your server. You need the Manage Server permission there.</p></details>
 <details><summary>Is it free?</summary><p>Yes. Everything in the bot is free to play.</p></details>
 <details><summary>What does a fight cost?</summary><p>Winning pays $wag and XP, scaled by the fight difficulty. A loss costs 10 to 40 $wag depending on the tier.</p></details>
-<details><summary>How do I catch a Swagmon?</summary><p>Type <code>swag catch</code>, then throw a ball you own. Each throw uses one ball. Rookie Balls catch 50% of the time, Pro Balls 75% and Ultimate Balls 95%. A throw costs 20 $wag on top of the ball.</p></details>
+<details><summary>How do I catch a Swagmon?</summary><p>Type <code>swag search</code> (20 $wag) to find a wild Swagmon, then throw a ball you own. Each throw uses one ball and costs no $wag. Rookie Balls catch 50% of the time, Pro Balls 75% and Ultimate Balls 95%.</p></details>
 <details><summary>How often does each Swagmon show up?</summary><p>Shadowmoth and Tidecrest are Uncommon and appear 2.5% of the time each. The nine Commons appear about 10.5% of the time each.</p></details>
 <details><summary>How much is the daily reward?</summary><p>150 $wag plus 25 for every day of your streak, up to 400 $wag, plus 2 Rookie Balls. Every 7th streak day also gives an Ultimate Ball. The hourly reward pays 40 to 80 $wag.</p></details>
 <details><summary>When do Swagmons evolve?</summary><p>At level 20. You get a message when it happens.</p></details>
