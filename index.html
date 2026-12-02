@@ -67,12 +67,12 @@ footer{text-align:center;color:var(--mut);padding:40px 20px;border-top:1px solid
 
 <section id="fights"><h2>Fights and bosses</h2><p>Every fight is your team against an enemy team and picks a difficulty. Harder fights pay more $wag, and a loss costs 10 to 40 $wag depending on the tier. Each fight is shown as an image that updates every turn, with a different arena for each tier.</p>
 <div class="card"><table>
-<tr><td>Easy</td><td>25% of fights &middot; coins x0.7 &middot; enemy level -3 to -1</td></tr>
-<tr><td>Normal</td><td>45% of fights &middot; coins x1.0 &middot; enemy level -1 to +1</td></tr>
-<tr><td>Hard</td><td>20% of fights &middot; coins x1.6 &middot; enemy level +1 to +3</td></tr>
-<tr><td>Brutal</td><td>10% of fights &middot; coins x2.4 &middot; enemy level +3 to +6</td></tr>
+<tr><td>Easy</td><td>25% of fights &middot; coins x0.7 &middot; enemy power x0.75 to x0.90</td></tr>
+<tr><td>Normal</td><td>45% of fights &middot; coins x1.0 &middot; enemy power x0.90 to x1.10</td></tr>
+<tr><td>Hard</td><td>20% of fights &middot; coins x1.6 &middot; enemy power x1.15 to x1.35</td></tr>
+<tr><td>Brutal</td><td>10% of fights &middot; coins x2.4 &middot; enemy power x1.40 to x1.70</td></tr>
 </table></div>
-<div class="card" style="margin-top:16px"><h3>How enemy levels work</h3><p>The enemy team's base level is your team's average level plus one offset for the whole team, picked from the range for the tier (shown above). Each enemy Swagmon then lands within 1 level of that base.</p></div>
+<div class="card" style="margin-top:16px"><h3>How enemy power works</h3><p>Enemy power = your team's total power x a tier factor (Easy x0.75-0.90, Normal x0.90-1.10, Hard x1.15-1.35, Brutal x1.40-1.70). Enemies are random species leveled to hit that power, so their levels can differ from yours.</p></div>
 <div class="grid" style="margin-top:16px">
 <div class="card"><img class="boss" id="b1" alt="Horned Dire Beast"><h3>Horned Dire Beast</h3><p>Boss. Beat it for 500 $wag and 150 XP.</p></div>
 <div class="card"><img class="boss" id="b2" alt="Storm Wyrm"><h3>Storm Wyrm</h3><p>Boss. Beat it for 500 $wag and 150 XP. The two bosses take turns.</p></div>
