@@ -29,7 +29,7 @@ h2{font-size:32px;margin:0 0 8px}h2+p{color:var(--mut);margin:0 0 26px}
 .mon{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
 .mon .art{aspect-ratio:1;border-radius:10px;background:transparent;display:grid;place-items:center;color:var(--mut);font-size:12px;overflow:hidden}
 .mon .art img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
-.ball{text-align:center}.ball img{width:96px;height:96px;image-rendering:pixelated;margin-bottom:6px}.mon b{display:block;margin-top:8px}.mon small{color:var(--mut)}
+.boss{width:160px;height:160px;object-fit:contain;image-rendering:pixelated;display:block;margin:0 auto 8px}.ball{text-align:center}.ball img{width:96px;height:96px;image-rendering:pixelated;margin-bottom:6px}.mon b{display:block;margin-top:8px}.mon small{color:var(--mut)}
 table{width:100%;border-collapse:collapse}td{padding:10px 12px;border-bottom:1px solid var(--line)}td:first-child{white-space:nowrap}
 td:last-child{color:var(--mut)}
 .faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
@@ -73,8 +73,8 @@ footer{text-align:center;color:var(--mut);padding:40px 20px;border-top:1px solid
 <tr><td>Brutal</td><td>10% of fights &middot; coins x2.4</td></tr>
 </table></div>
 <div class="grid" style="margin-top:16px">
-<div class="card"><div class="ico">👹</div><h3>Horned Dire Beast</h3><p>Boss. Beat it for 500 $wag and 150 XP.</p></div>
-<div class="card"><div class="ico">🐉</div><h3>Storm Wyrm</h3><p>Boss. Beat it for 500 $wag and 150 XP. The two bosses take turns.</p></div>
+<div class="card"><img class="boss" id="b1" alt="Horned Dire Beast"><h3>Horned Dire Beast</h3><p>Boss. Beat it for 500 $wag and 150 XP.</p></div>
+<div class="card"><img class="boss" id="b2" alt="Storm Wyrm"><h3>Storm Wyrm</h3><p>Boss. Beat it for 500 $wag and 150 XP. The two bosses take turns.</p></div>
 </div>
 <div class="card" style="margin-top:16px"><h3>Selling duplicates</h3><p>Sell extra copies for $wag, but you always keep one of each. Common 10, Uncommon 40, Rare 100, Epic 240, Legendary 500. Uncommon Swagmon also have slightly higher stats.</p></div>
 </section>
@@ -109,7 +109,7 @@ footer{text-align:center;color:var(--mut);padding:40px 20px;border-top:1px solid
 <div class="ad" id="ad-bottom" data-slot="bottom"><small>Advertisement</small></div>
 </main>
 <footer>Swaggy is a fan-made Discord bot. Not affiliated with Discord.</footer>
-<script src="art1.js"></script><script src="art2.js"></script><script src="art3.js"></script>
+<script src="art1.js"></script><script src="art2.js"></script><script src="art3.js"></script><script src="art4.js"></script>
 <script>
 // Ads are off until an ad network account is connected. Set ADS_ON=true and add the network's script/ins tag inside each .ad box.
 const ADS_ON=false;if(ADS_ON)document.querySelectorAll('.ad').forEach(a=>a.classList.add('on'));
@@ -120,6 +120,7 @@ const mons=[["Embertail","Common"],["Mossling","Common"],["Pebblet","Common"],["
 const balls=[["Rookie Ball","Normal","50%","rookie","Starter: 6. Shop: 20 $wag. Daily reward: +2. 25% drop on fight wins."],["Pro Ball","Gold","75%","pro","Starter: 2. Shop: 50 $wag. 12% drop on fight wins."],["Ultimate Ball","Rare","95%","ultimate","Not for sale. 5% drop on fight wins, +1 on every 7th daily streak."]];
 const bg=document.getElementById("balls-grid");
 balls.forEach(([n,t,c,k,i])=>{const e=document.createElement("div");e.className="card ball";e.innerHTML=`<img src="${ART['ball-'+k]}" alt="${n}"><h3>${n}</h3><p><b style="color:var(--acc)">${c} catch</b> &middot; ${t}</p><p style="margin-top:6px">${i}</p>`;bg.appendChild(e)});
+b1.src=ART["boss-beast"];b2.src=ART["boss-wyrm"];
 const d=document.getElementById("dex");
 mons.forEach(([n,r])=>{const k=n.toLowerCase();const e=document.createElement("div");e.className="mon "+r.toLowerCase();
 e.innerHTML=`<div class="pair"><div class="art"><img src="${ART[k]}" alt="${n}" loading="lazy"><i>Baby</i></div><div class="art"><img src="${ART[k+'-evo']}" alt="${n} evolved" loading="lazy"><i>Evolved</i></div></div><b>${n}</b><small class="r">${r}</small><small> &middot; ${rate[r]} spawn</small>`;
