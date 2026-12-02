@@ -25,9 +25,9 @@ h2{font-size:32px;margin:0 0 8px}h2+p{color:var(--mut);margin:0 0 26px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
 .card h3{margin:0 0 6px;font-size:18px}.card p{margin:0;color:var(--mut);font-size:15px}
 .ico{font-size:28px;margin-bottom:8px}
-.dex{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.dex{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}.art{position:relative}.art i{position:absolute;left:6px;bottom:4px;font-size:10px;font-style:normal;color:#1a1530;background:#ffffffb0;padding:0 5px;border-radius:6px}.mon.uncommon{border-color:#3f8cff}.mon.uncommon .r{color:#6db0ff}
 .mon{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
-.mon .art{aspect-ratio:1;border-radius:10px;background:repeating-conic-gradient(#201a3c 0 25%,#1a1530 0 50%) 0 0/16px 16px;display:grid;place-items:center;color:var(--mut);font-size:12px;overflow:hidden}
+.mon .art{aspect-ratio:1;border-radius:10px;background:transparent;display:grid;place-items:center;color:var(--mut);font-size:12px;overflow:hidden}
 .mon .art img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
 .mon b{display:block;margin-top:8px}.mon small{color:var(--mut)}
 table{width:100%;border-collapse:collapse}td{padding:10px 12px;border-bottom:1px solid var(--line)}td:first-child{white-space:nowrap}
@@ -49,7 +49,7 @@ footer{text-align:center;color:var(--mut);padding:40px 20px;border-top:1px solid
 <div class="ad" id="ad-top" data-slot="top"><small>Advertisement</small></div>
 <section id="features"><h2>What you can do</h2><p>Everything runs from chat. No setup for players.</p>
 <div class="grid">
-<div class="card"><div class="ico">🐾</div><h3>Catch Swagmons</h3><p>Ten different creatures, each with its own look and role: attacker, defender, fast or support.</p></div>
+<div class="card"><div class="ico">🐾</div><h3>Catch Swagmons</h3><p>Eleven different creatures, each with its own look and role.</p></div>
 <div class="card"><div class="ico">⚔️</div><h3>Auto battles</h3><p>Set a team of three and watch a live 3v3 fight play out in a single message.</p></div>
 <div class="card"><div class="ico">✨</div><h3>Evolve</h3><p>Win fights, gain levels and reach level 20 to evolve your Swagmon into a stronger form.</p></div>
 <div class="card"><div class="ico">💰</div><h3>$wag coins</h3><p>Earn $wag from fights and daily rewards. Spend it on catching more Swagmons.</p></div>
@@ -57,7 +57,7 @@ footer{text-align:center;color:var(--mut);padding:40px 20px;border-top:1px solid
 <div class="card"><div class="ico">📊</div><h3>Stats and streaks</h3><p>Track your level, wins, losses, collection and best win streak.</p></div>
 </div></section>
 
-<section id="swagmons"><h2>Meet the Swagmons</h2><p>Ten creatures to find. Every one has an evolution.</p>
+<section id="swagmons"><h2>Meet the Swagmons</h2><p>Eleven creatures to find. Every one has an evolution.</p>
 <div class="dex" id="dex"></div></section>
 
 <div class="ad" id="ad-mid" data-slot="mid"><small>Advertisement</small></div>
@@ -84,14 +84,15 @@ footer{text-align:center;color:var(--mut);padding:40px 20px;border-top:1px solid
 <div class="ad" id="ad-bottom" data-slot="bottom"><small>Advertisement</small></div>
 </main>
 <footer>Swaggy is a fan-made Discord bot. Not affiliated with Discord.</footer>
+<script src="art1.js"></script><script src="art2.js"></script>
 <script>
 // Ads are off until an ad network account is connected. Set ADS_ON=true and add the network's script/ins tag inside each .ad box.
 const ADS_ON=false;if(ADS_ON)document.querySelectorAll('.ad').forEach(a=>a.classList.add('on'));
 
 // Drop art files in /art/<name>.png (and <name>-evo.png). Missing files show a placeholder.
-const mons=[["Embertail","Attacker"],["Mossling","Support"],["Pebblet","Defender"],["Gustwing","Fast"],["Drizzlepaw","Support"],["Thornback","Defender"],["Frostfang","Attacker"],["Voltkit","Fast"],["Shadowmoth","Attacker"],["Tidecrest","Support"]];
+const mons=[["Embertail","Common"],["Mossling","Common"],["Pebblet","Common"],["Drizzlepaw","Common"],["Gustwing","Common"],["Thornback","Common"],["Frostfang","Common"],["Voltkit","Common"],["Shadowmoth","Uncommon"],["Tidecrest","Uncommon"],["Lanternsnail","Common"]];
 const d=document.getElementById("dex");
-mons.forEach(([n,r])=>{const k=n.toLowerCase();const e=document.createElement("div");e.className="mon";
-e.innerHTML=`<div class="art"><img src="art/${k}.png" alt="${n}" onerror="this.remove();this.parentNode&&0"><span class="ph">Coming soon</span></div><b>${n}</b><small>${r}</small>`;
-const img=e.querySelector("img");img.onload=()=>e.querySelector(".ph").remove();d.appendChild(e)});
+mons.forEach(([n,r])=>{const k=n.toLowerCase();const e=document.createElement("div");e.className="mon "+r.toLowerCase();
+e.innerHTML=`<div class="pair"><div class="art"><img src="${ART[k]}" alt="${n}" loading="lazy"><i>Baby</i></div><div class="art"><img src="${ART[k+'-evo']}" alt="${n} evolved" loading="lazy"><i>Evolved</i></div></div><b>${n}</b><small class="r">${r}</small>`;
+d.appendChild(e)});
 </script></body></html>
